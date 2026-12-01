@@ -1,12 +1,11 @@
 defmodule Main do
-  def main() do
+  def main do
     "input-large.txt"
     |> parse_input()
     |> Enum.frequencies()
-    |> Enum.map(fn {num, cnt} -> {cnt, num} end)
-    |> Enum.sort(:desc)
+    |> Enum.sort_by(fn {num, cnt} -> {cnt, num} end, :desc)
     |> Enum.take(3)
-    |> Enum.map(fn {_cnt, num} -> num end)
+    |> Enum.map(fn {num, _cnt} -> num end)
     |> Enum.product()
   end
 
