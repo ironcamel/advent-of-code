@@ -1,20 +1,8 @@
-path = "input-large.txt"
-with open(path, "r") as file:
-    numbers = [*map(int, file)]
+import math
+from collections import Counter
 
-counts = {}
-for n in numbers:
-    if counts.get(n):
-        counts[n] += 1
-    else:
-        counts[n] = 1
+with open("input-large.txt") as file:
+    counter = Counter(map(int, file))
 
-items = [(cnt, num) for num, cnt in counts.items()]
-items.sort(key=lambda x: x[0], reverse=True)
-items = [x[1] for x in items[0:3]]
-
-product = 1
-for n in items:
-    product *= n
-
-print(product)
+items = [num for num, _cnt in counter.most_common(3)]
+print(math.prod(items))
