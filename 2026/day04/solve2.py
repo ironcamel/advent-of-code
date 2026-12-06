@@ -12,7 +12,7 @@ def solve(text):
     for i in range(3, 2000):
         chunks = [text[j : j + i] for j in range(0, len(text), i)]
         for chunk in chunks:
-            if check(chunks, 1) and check(chunks, 2) and check(chunks, 3):
+            if all(check(chunks, j) for j in range(3)):
                 return i
 
 
