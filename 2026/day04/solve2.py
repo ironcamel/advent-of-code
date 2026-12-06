@@ -1,7 +1,3 @@
-with open("input-large.txt") as f:
-    lines = f.read().splitlines()
-
-
 def check(chunks, i):
     c = None
     for chunk in chunks:
@@ -20,5 +16,7 @@ def solve(text):
                 return i
 
 
-text = "".join(lines)
+text = "".join(open("input-large.txt").read().splitlines())
 print(solve(text))
+
+# 1755 - input-large.txt answer
