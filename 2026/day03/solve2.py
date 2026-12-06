@@ -12,7 +12,9 @@ for i1, j1 in trees:
             num_squares += 1
 
 for tree1 in trees:
-    trees_to_check = [ tree for tree in trees if tree[0] > tree1[0] and tree[1] > tree1[1] ]
+    trees_to_check = [
+        tree for tree in trees if tree[0] > tree1[0] and tree[1] > tree1[1]
+    ]
     for tree2 in trees_to_check:
         i1, j1 = tree1
         i2, j2 = tree2
