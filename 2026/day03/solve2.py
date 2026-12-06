@@ -3,8 +3,8 @@ with open("input-large.txt") as f:
 
 width = len(lines[0])
 trees = {(i, j) for i, line in enumerate(lines) for j, c in enumerate(line) if c == "#"}
-
 num_squares = 0
+
 for i1, j1 in trees:
     for j2 in range(j1 + 1, width):
         i2 = i1 + j2 - j1
@@ -12,10 +12,10 @@ for i1, j1 in trees:
             num_squares += 1
 
 for tree1 in trees:
-    trees_to_check = [
+    trees_to_the_bottom_right = [
         tree for tree in trees if tree[0] > tree1[0] and tree[1] > tree1[1]
     ]
-    for tree2 in trees_to_check:
+    for tree2 in trees_to_the_bottom_right:
         i1, j1 = tree1
         i2, j2 = tree2
         i3 = i1 + (j2 - j1)
