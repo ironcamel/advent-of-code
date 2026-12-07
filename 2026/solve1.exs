@@ -67,4 +67,50 @@ defmodule Main do
   end
 end
 
+defmodule GraphSearch do
+  def bfs(graph, start_node) do
+    # Initialize the queue with the starting node and a MapSet for visited nodes
+    queue = :queue.in(start_node, :queue.new())
+    visited = MapSet.new([start_node])
+
+    do_bfs(graph, queue, visited, [])
+  end
+
+  # Base case: when the queue is empty, reverse the accumulated result
+  defp do_bfs(_graph, {[], []}, _visited, acc) do
+    Enum.reverse(acc)
+  end
+
+  # Recursive step: pop from the front, enqueue unvisited neighbors
+  defp do_bfs(graph, queue, visited, acc) do
+    {{:value, current}, rest_queue} = :queue.out(queue)
+    neighbors = Map.get(graph, current, [])
+
+    {next_queue, next_visited} =
+      Enum.reduce(neighbors, {rest_queue, visited}, fn neighbor, {q, v} ->
+        if MapSet.member?(v, neighbor) do
+          {q, v}
+        else
+          {:queue.in(neighbor, q), MapSet.put(v, neighbor)}
+        end
+      end)
+
+    # Tail call: Elixir optimizes this into a loop with zero stack growth
+    do_bfs(graph, next_queue, next_visited, [current | acc])
+  end
+end
+
+# Example Usage:
+graph = %{
+  "A" => ["B", "C"],
+  "B" => ["D", "E"],
+  "C" => ["F"],
+  "D" => [],
+  "E" => ["F"],
+  "F" => []
+}
+
+IO.inspect(GraphSearch.bfs(graph, "A"))
+# Output: ["A", "B", "C", "D", "E", "F"]
+
 Main.main() |> Main.p()
