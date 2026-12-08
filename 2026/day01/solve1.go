@@ -3,6 +3,7 @@ package main
 import (
 	"cmp"
 	"fmt"
+	"log"
 	"maps"
 	"os"
 	"slices"
@@ -11,11 +12,17 @@ import (
 )
 
 func main() {
-	data, _ := os.ReadFile("input-large.txt")
+	data, err := os.ReadFile("input-large.txt")
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	counts := map[int]int{}
 	for _, field := range strings.Fields(string(data)) {
-		n, _ := strconv.Atoi(field)
+		n, err := strconv.Atoi(field)
+		if err != nil {
+			log.Fatal(err)
+		}
 		counts[n]++
 	}
 
