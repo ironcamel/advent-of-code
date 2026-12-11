@@ -14,7 +14,7 @@ SHAPES = {
 }.freeze
 
 def main
-  lines = File.readlines(ARGV.fetch(0, 'input-large.txt')).map(&:chomp)
+  lines = File.readlines(ARGV[0] || 'input-large.txt').map(&:chomp)
   board = lines.flat_map.with_index do |line, i|
     line.chars.map.with_index do |char, j|
       [[i, j], char]

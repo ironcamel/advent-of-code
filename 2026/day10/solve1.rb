@@ -1,11 +1,7 @@
-@vec_n = [-1, 0]
-@vec_s = [1, 0]
-@vec_w = [0, -1]
-@vec_e = [0, 1]
-@all_dirs = [@vec_n, @vec_s, @vec_w, @vec_e]
+DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]].freeze
 
 def main
-  regions = File.read('input-large.txt').split("\n\n")
+  regions = File.read(ARGV[0] || 'input-large.txt').split("\n\n")
 
   regions = regions.map do |region|
     region.split("\n").flat_map.with_index do |line, i|
@@ -20,25 +16,27 @@ end
 
 def solve_region(region)
   robots = region.select { |_, v| v == '@' }.keys
-  robots.map { |robot| search(region, robot).length - 1 }.sum
+  robots.sum { |robot| bfs(region, robot) }
 end
 
-def search(board, point, visited = Set.new, path = [])
-  return if visited.include?(point)
+# returns the number of steps to the nearest 'S'
+def bfs(board, start)
+  dist = { start => 0 }
+  queue = [start]
 
-  visited.add(point)
-  path << point
-  return path if board[point] == 'S'
+  until queue.empty?
+    point = queue.shift
+    return dist[point] if board[point] == 'S'
 
-  neighbors = @all_dirs.map { |dir| add_vector(point, dir) }
-                       .filter { |p| ['.', 'S'].include?(board[p]) }
-                       .filter { |p| !visited.include?(p) }
+    DIRS.each do |dir|
+      neighbor = add_vector(point, dir)
+      next unless ['.', 'S'].include?(board[neighbor])
+      next if dist.key?(neighbor)
 
-  return nil if neighbors.empty?
-
-  neighbors.map { |point| search(board, point, visited, path.clone) }
-           .filter { |path| path }
-           .min_by(&:length)
+      dist[neighbor] = dist[point] + 1
+      queue.push(neighbor)
+    end
+  end
 end
 
 def add_vector(p, v)
