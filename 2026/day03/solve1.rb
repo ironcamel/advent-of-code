@@ -10,12 +10,8 @@ def main
   trees.sum do |point|
     i1, j1 = point
     (j1 + 1...width).count do |j2|
-      i2 = i1
-      i3 = i1 + j2 - j1
-      j3 = j1
-      i4 = i3
-      j4 = j2
-      [[i2, j2], [i3, j3], [i4, j4]].all? { |t| trees.member?(t) }
+      i2 = i1 + j2 - j1
+      [[i1, j2], [i2, j1], [i2, j2]].all? { |t| trees.member?(t) }
     end
   end
 end
