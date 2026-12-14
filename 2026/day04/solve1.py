@@ -1,15 +1,10 @@
+from itertools import product
+
 with open("input-large.txt") as f:
     patterns = f.read().splitlines()
 
 colors = ["r", "o", "y", "g", "b", "v"]
-candidates = [1] * 9
-candidates[1] = [c1 for c1 in colors]
-candidates[2] = [c1 + c2 for c1 in candidates[1] for c2 in colors]
-candidates[3] = [c1 + c2 for c1 in candidates[2] for c2 in colors]
-candidates[4] = [c1 + c2 for c1 in candidates[3] for c2 in colors]
-candidates[5] = [c1 + c2 for c1 in candidates[4] for c2 in colors]
-candidates[6] = [c1 + c2 for c1 in candidates[5] for c2 in colors]
-candidates[7] = [c1 + c2 for c1 in candidates[6] for c2 in colors]
+candidates = [list(product(colors, repeat=i)) for i in range(8)]
 
 
 def matches(s, pattern):
